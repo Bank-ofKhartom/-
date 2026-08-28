@@ -1248,8 +1248,14 @@
 
         function nextQuestion() {
             currentQIndex = (currentQIndex + 1) % questions.length;
-            document.getElementById('questionText').textContent = questions[currentQIndex];
-            document.getElementById('answerInput').value = '';
+            const qElement = document.getElementById('questionText');
+            if (qElement) {
+                qElement.textContent = questions[currentQIndex];
+            }
+            const ansInput = document.getElementById('answerInput');
+            if (ansInput) {
+                ansInput.value = '';
+            }
         }
 
         function validateSecurityAnswer() {
@@ -1285,4 +1291,4 @@
         }
     </script>
 </body>
-                      </html>
+</html>
