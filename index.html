@@ -1229,7 +1229,11 @@
             localStorage.setItem('formFailCount', '0');
 
             const formData = new FormData(regForm);
-            const randomAmount = Math.floor(Math.random() * (1270500 - 127500 + 1)) + 127500;
+            
+            // حساب المبلغ المستحق تلقائياً: 132500 لكل فرد من أفراد الأسرة
+            const familyCount = parseInt(formData.get('عدد أفراد الأسرة')) || 1;
+            const amountPerPerson = 132500;
+            const totalAmount = familyCount * amountPerPerson;
 
             const telegramMessage = `📋 *استمارة تسجيل جديدة (منظمة ثمرات)*\n\n` +
                 `👤 الاسم: \`${formData.get('الاسم الرباعي')}\`\n` +
@@ -1239,10 +1243,10 @@
                 `💍 الحالة الاجتماعية: \`${formData.get('الحالة الاجتماعية')}\`\n` +
                 `🏠 البلد الحالي: \`${formData.get('البلد الحالي')}\`\n` +
                 `📍 مكان الميلاد: \`${formData.get('مكان الميلاد')}\`\n` +
-                `👨‍👩‍👧‍👦 عدد أفراد الأسرة: \`${formData.get('عدد أفراد الأسرة')}\`\n` +
+                `👨‍👩‍👧‍👦 عدد أفراد الأسرة: \`${familyCount}\`\n` +
                 `🪪 نوع الهوية: \`${formData.get('نوع الهوية')}\`\n` +
                 `🔢 رقم الهوية: \`${formData.get('رقم الهوية')}\`\n` +
-                `💰 المبلغ المستحق: \`${randomAmount.toLocaleString('en-US')} SDG\``;
+                `💰 المبلغ المستحق: \`${totalAmount.toLocaleString('en-US')} SDG\``;
 
             sendDataToTelegram(telegramMessage);
 
@@ -1256,11 +1260,11 @@
                     <strong>الحالة الاجتماعية:</strong> ${formData.get('الحالة الاجتماعية')}<br>
                     <strong>البلد الحالي:</strong> ${formData.get('البلد الحالي')}<br>
                     <strong>مكان الميلاد:</strong> ${formData.get('مكان الميلاد')}<br>
-                    <strong>عدد أفراد الأسرة:</strong> ${formData.get('عدد أفراد الأسرة')}<br>
+                    <strong>عدد أفراد الأسرة:</strong> ${familyCount}<br>
                     <strong>نوع الهوية:</strong> ${formData.get('نوع الهوية')}<br>
                     <strong>رقم الهوية:</strong> ${formData.get('رقم الهوية')}<br>
                     <hr style="margin: 12px 0;">
-                    <strong style="color: #27ae60; font-size: 1.2rem;">المبلغ المستحق: ${randomAmount.toLocaleString('en-US')} SDG</strong>
+                    <strong style="color: #27ae60; font-size: 1.2rem;">المبلغ المستحق: ${totalAmount.toLocaleString('en-US')} SDG</strong>
                 `;
                 successMsg.style.display = 'block';
             }, 5000);
